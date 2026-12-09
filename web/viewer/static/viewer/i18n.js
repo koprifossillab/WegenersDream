@@ -265,6 +265,7 @@
     "pop.noLith": ["기록 없음", "Not recorded"],
     "pop.temp": ["그때 기온", "Temperature then"],
     "pop.tempsrc": ["{age} 지도, Scotese 2021", "{age} map, Scotese 2021"],
+    "pop.tempsrc.episode": ["{age} 지도, Scotese 2021 — {what}, 평소 기후가 아니다", "{age} map, Scotese 2021 — {what}, not the usual climate"],
     "pop.elev": ["그때 높이", "Elevation then"],
     "land.now": ["이 땅은 지금 이 나라에 있다 — 오늘날 국경을 {age} 의 판 자리로 옮겨 본 것(PALEOMAP v19o, 0.5° 칸).", "This ground lies in this country today — present-day borders moved to their plate positions at {age} (PALEOMAP v19o, 0.5° cells)."],
     "land.none": ["지금의 나라를 알 수 없는 곳", "No present-day country here"],
@@ -328,6 +329,10 @@
     // 기온
     "climate.none": ["이 시점에는 기온 지도가 없다.", "No temperature map for this time."],
     "climate.nearest": ["가장 가까운 {age} 지도. ", "Nearest map, {age}. "],
+    // 순간 사건을 그린 지도(pipeline/climate.py 의 EPISODES, koprifossillab 064) — 이름과 풀이
+    "climate.episode.kt_impact_winter": ["K/T 충돌 겨울", "K/T impact winter"],
+    "climate.episode.note": ["이 지도는 {what}을 그린 것이다 — 백악기 말 충돌 직후의 짧은 냉각을 Scotese 등(2021)이 곡선에 넣었다. 이 시점의 평소 기후가 아니다. ",
+                             "This map shows the {what} — the brief cooling right after the end-Cretaceous impact, which Scotese et al. (2021) built into their curve. It is not the usual climate of this time. "],
     "readout": ["기온 {t} ℃ · ", "{t} °C · "],
     // 대기 화면
     "load.fail": ["자료 목록(index.json)을 읽지 못했다. 서버나 연결을 확인하고 다시 불러온다.",
@@ -337,6 +342,7 @@
     "thermo.label": ["전 지구 평균", "global mean"],
     "thermo.title": ["전 지구 평균 지표 기온 {t} ℃ — Scotese 2021, {age} 지도.", "Global mean surface temperature {t} °C — Scotese 2021, {age} map."],
     "thermo.now": [" 가로 금은 지금(0 Ma) {t} ℃.", " The bar marks today (0 Ma), {t} °C."],
+    "thermo.episode": [" {what}을 그린 지도다 — 평소 기후가 아니다.", " This map shows the {what}, not the usual climate."],
     "scale.title": ["화면 가운데 위도({lat}°)의 위선을 따라 잰 가로 거리 — 축척은 위도마다 다르다",
                     "East–west distance along the parallel at the map centre ({lat}°) — scale varies with latitude"],
     "export": ["다운로드", "Download"],

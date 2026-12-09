@@ -143,6 +143,7 @@
 | koprifossillab 061 | 2026-11-06 | [직전 시점 대비 점유 변화: 같은 판 배치에서 견준다](20261106_koprifossillab_061_occupancy_change.md) |
 | koprifossillab 062 | 2026-11-06 | [무게중심: 지금 지도에는 판에 대한 이동만, 긴 궤적은 그래프로](20261106_koprifossillab_062_centroid_layer.md) |
 | koprifossillab 063 | 2026-11-09 | [바깥 사이트 자료가 멈춘 것은 로그인이 아니라 cron 의 PATH 였다](20261109_koprifossillab_063_cron_gh_path.md) |
+| koprifossillab 064 | 2026-12-09 | [65 Ma 기온 지도는 K/T 충돌 겨울이다: 지도는 두고 그렇다고 적는다](20261209_koprifossillab_064_kt_impact_winter_map.md) |
 | tupandactyl 032 | 2026-11-09 | [주간 갱신이 실패하거나 안 돌면 Teams 로 알린다](20261109_tupandactyl_032_refresh_alert_teams.md) |
 | tupandactyl 033 | 2026-11-09 | [PBDB 고좌표가 없는 산지를 판으로 돌릴 수 있는 시점에 올린다](20261109_tupandactyl_033_plate_rotated_sites.md) |
 | tupandactyl 034 | 2026-11-09 | [속 이하를 찾으면 산출 시대 위에 산출 지층을, 누르면 그 지층으로](20261109_tupandactyl_034_taxon_formations.md) |
