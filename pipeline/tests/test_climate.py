@@ -1,11 +1,23 @@
 """기온 지도 시험 — 순간 사건을 그린 지도(EPISODES)마다 뷰어 문구가 한·영 쌍으로 있는지(koprifossillab 064)."""
+import ast
 import re
 import unittest
 from pathlib import Path
 
-from pipeline.climate import EPISODES
+ROOT = Path(__file__).resolve().parents[2]
+I18N = ROOT / "web" / "viewer" / "static" / "viewer" / "i18n.js"
 
-I18N = Path(__file__).resolve().parents[2] / "web" / "viewer" / "static" / "viewer" / "i18n.js"
+
+def _episodes():
+    # climate.py 는 netCDF4·numpy 를 import 한다 — CI 의 규칙 시험에는 없으니 소스에서 값만 읽는다
+    tree = ast.parse((ROOT / "pipeline" / "climate.py").read_text(encoding="utf-8"))
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == "EPISODES" for t in node.targets):
+            return ast.literal_eval(node.value)
+    raise AssertionError("climate.py 에 EPISODES 가 없다")
+
+
+EPISODES = _episodes()
 
 
 class EpisodesTest(unittest.TestCase):
