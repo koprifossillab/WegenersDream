@@ -898,6 +898,13 @@
     var now = state.frames.filter(function (f) { return f.age === 0 && f.climate; })[0];
     THERMO.now = now ? now.climate.gmst : null;
   }
+  // 순간 사건을 그린 기온 지도(65 Ma 의 K/T 충돌 겨울) — 이름은 i18n, 어느 지도인지는 파이프라인(climate.EPISODES, koprifossillab 064)
+  // 열쇠는 자료에서 온다 — 문구가 있는지는 pipeline/tests/test_climate.py 가 본다
+  function episodeName(c) { var key = c && c.episode ? "climate.episode." + c.episode : null; return key ? tr(key) : ""; }
+  function tempSrc(c) {
+    return c.episode ? tr("pop.tempsrc.episode", { age: fmtAge(c.source_age), what: episodeName(c) })
+      : tr("pop.tempsrc", { age: fmtAge(c.source_age) });
+  }
   function renderThermo(f) {
     var box = $("thermo");
     if (!box) return;
@@ -921,8 +928,11 @@
       '<circle class="mercury" cx="13" cy="90" r="5.5" fill="' + rgb + '"/>' +
       '<g class="ticks">' + ticks + "</g>" + nowMark + "</svg>" +
       '<div class="thermo-read"><b>' + t.toFixed(1) + '</b><span>' + (EN ? "°C" : "℃") + "</span>" +
-      "<small>" + tr("thermo.label") + "</small></div>";
+      "<small>" + tr("thermo.label") + "</small>" +
+      (f.climate.episode ? '<small class="episode">' + episodeName(f.climate) + "</small>" : "") + "</div>";
+    box.classList.toggle("episode", !!f.climate.episode);
     box.title = tr("thermo.title", { t: t.toFixed(1), age: fmtAge(f.climate.source_age) }) +
+      (f.climate.episode ? tr("thermo.episode", { what: episodeName(f.climate) }) : "") +
       (THERMO.now == null ? "" : tr("thermo.now", { t: THERMO.now.toFixed(1) }));
   }
 
@@ -1965,7 +1975,7 @@
         if (tv !== tv) return;                                  // 자료 없는 칸(PaleoClim 의 바다)
         dl.insertAdjacentHTML("beforeend", "<dt>" + tr("pop.temp") + "</dt><dd>" +
           tv.toFixed(0) +
-          (EN ? " °C" : " ℃") + " <small>(" + tr("pop.tempsrc", { age: fmtAge(f.climate.source_age) }) + ")</small></dd>");
+          (EN ? " °C" : " ℃") + " <small>(" + tempSrc(f.climate) + ")</small></dd>");
         popup.update();
       });
     }
@@ -4532,6 +4542,7 @@
     var on = $("climate").checked, info = f.climate;
     $("temp-legend").hidden = !on;
     $("climate-note").textContent = !info ? (f.grid === "plates" ? "" : f.slice ? tr("climate.stageNone", { stage: unit(f.slice.unit).full }) : tr("climate.none")) :
+      (info.episode ? tr("climate.episode.note", { what: episodeName(info) }) : "") +
       // 전 지구 평균은 온도계(wetherilli 002)가 보인다 — 설명에 다시 적지 않는다(연구자, tupandactyl 036)
       (info.source_age === f.age || info.gmst == null ? "" : tr("climate.nearest", { age: fmtAge(info.source_age) })) +
       (info.gmst != null ? "" : tr("climate.paleoclim", { what: EN ? info.en : info.ko }));
@@ -4900,7 +4911,7 @@
         var tv = tempAt(grid, lat, lng), dl = el.querySelector("dl");
         if (tv !== tv || !dl) return;
         dl.insertAdjacentHTML("beforeend", "<dt>" + tr("pop.temp") + "</dt><dd>" + tv.toFixed(0) + (EN ? " °C" : " ℃") +
-          " <small>(" + tr("pop.tempsrc", { age: fmtAge(f.climate.source_age) }) + ")</small></dd>");
+          " <small>(" + tempSrc(f.climate) + ")</small></dd>");
         upd();
       });
       addElevation(el, f, lat, lng, upd);
@@ -5912,7 +5923,7 @@
           var tv = tempAt(grid, plat, plng), dl = el.querySelector("dl");
           if (tv !== tv || !dl) return;
           dl.insertAdjacentHTML("beforeend", "<dt>" + tr("pop.temp") + "</dt><dd>" + tv.toFixed(0) + (EN ? " °C" : " ℃") +
-            " <small>(" + tr("pop.tempsrc", { age: fmtAge(f.climate.source_age) }) + ")</small></dd>");
+            " <small>(" + tempSrc(f.climate) + ")</small></dd>");
           upd();
         });
         addElevation(el, f, plat, plng, upd);
